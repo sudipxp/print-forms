@@ -1,0 +1,538 @@
+﻿<!DOCTYPE html>
+
+<html class="k-webkit k-webkit67">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Print Form for Invoice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=10">
+    <link href="https://tmsclouddev.nvisionglobal.com/Content/bootstrap.css" rel="stylesheet">
+
+    <style>
+
+        @media screen {
+            #PrintPage {
+                display: none;
+            }
+        }
+
+        @media print {
+
+            #PrintPage {
+            display: none;
+            }
+
+            #PageBreak {
+            page-break-before: always;
+            }
+
+        }
+
+        .margintop{
+            margin-top:7px;
+        }
+  .bg-b{background-color:#000000 !important; color:#ffffff !important;}
+
+        #Errdiv {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: auto;
+            height: auto;
+            margin-top: -9em; /*set to a negative number 1/2 of your height*/
+            margin-left: -15em; /*set to a negative number 1/2 of your width*/
+            /*border: 1px solid #ccc;
+            background-color: #f3f3f3;*/
+        }
+
+        .ajax-loader {
+            position: fixed;
+            top: calc(50%);
+
+            position: absolute;
+            top: 30%;
+            left: 42%;
+            z-index: 10001;
+            border: 2px solid #006697;
+            background-color: #fff;
+            width: 350px;
+            padding: 15px;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            filter: alpha(opacity=50);
+            -moz-opacity: 0.5;
+            -khtml-opacity: 0.5;
+            opacity: 0.5;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body style="">
+
+    <div>
+        <div class="pdf-page-content size-a4">
+            
+
+<table width="100%" style="background: #003399;">
+    <tr>
+        <td width="20%" style="padding-left:10px; color:#fff;"></td>
+        <td width="40%"></td>
+        <td width="40%" align="right" style="padding-right:10px; padding-top:4px; padding-bottom:4px;">
+        <button id="btnPrint" class="btn btn-custom">Save/Print</button> 
+        
+    </tr>
+</table>
+
+
+<style type="text/css">
+    body {
+        color: black;
+        /*font-family: "DejaVu Sans", "Arial", sans-serif !important;*/
+        font-family: Verdana !important;
+    }
+
+    .pdf-page-content {
+        width: 755px;
+        margin: 0 auto;
+    }
+
+    .marginbottomzero {
+        margin-bottom: 0px;
+    }
+
+    .margin25 {
+        margin-bottom: 25px;
+    }
+
+    .margin60 {
+        margin-bottom: 30px;
+    }
+
+    .textbold {
+        font-weight: bold;
+    }
+
+    .text-uppercase {
+        text-transform: uppercase;
+    }
+
+    .content {
+        margin: 0px 0px 0px 1em;
+        padding: 2px;
+    }
+
+    .table-bordered {
+        border: none;
+    }
+
+    .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+        padding: 1px;
+        /*border-right:1px solid #000;
+            border-top:1px solid #000 !important;
+            border-bottom:1px solid #000;*/
+        border: 1px solid #000;
+        word-break: break-all;
+        /* text-align:center; */
+    }
+
+    .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th {
+        text-align: center;
+    }
+
+
+    ul {
+        list-style-type: none;
+    }
+
+    label {
+        font-weight: bold;
+        /* width:100px; */
+        margin-bottom: 2px;
+    }
+
+    .table input[type="radio"], .table input[type="checkbox"] {
+        margin: 0;
+        vertical-align: middle;
+    }
+    /*#footerarea{
+        border-top: 1px solid #000;
+    }*/
+    p {
+        margin: 0px 0px 5px;
+    }
+
+    ul li {
+        margin-left: -18px;
+    }
+
+    .border-bottom {
+        border-bottom: 1px solid #000;
+        padding: 10px 0;
+    }
+
+    .padleleft15px {
+        padding-left: 15px;
+    }
+
+    .fulltable {
+        width: 100%;
+    }
+
+    .overcharge td {
+        text-align: center !important;
+    }
+
+
+    h3, ul, ul li, p, th, td {
+        font-size: 10px !important;
+        line-height: 12px;
+        margin: 0;
+        padding: 0; /*  vertical-align:top; */
+    }
+
+    input[type=text] {
+        /*border: 0;*/
+        outline: 0;
+        /*background: transparent;*/
+        border: 1px solid black;
+    }
+</style>
+
+
+
+
+
+        <div id="mainDivContainer_1">
+            <input type="hidden" id="hiddenshipmentkey_1" value="1147011">
+
+            <table width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #000;">
+                <tr>
+                    <td style="border-bottom:1px solid #000; padding:2px;"><img src="/Content/img/logora.png" /></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom:1px solid #000; padding-bottom:5px;padding-right:5px;">
+                        <table width="100%" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td width="35%" style="padding-left:5px;padding-right:5px;"></td>
+                                <td width="35%" style="font-size:20px; text-align:center ; text-transform:uppercase;"><strong>Commercial Invoice</strong></td>
+                                <td width="18%" align="right"><strong>Page 1 of</strong></td>
+                                <td width="12%">&nbsp;&nbsp;1</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <table width="100%" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td width="50%" style="border-right:1px solid #000000;border-bottom:1px solid #000000;" valign="top">
+                                    <table width="100%" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                            <td colspan="2" align="center" class="bg-b">SHIP FROM</td>
+                                        </tr>
+                                        <tr><td colspan="2">&nbsp;</td></tr>
+                                        <tr>
+                                            <td colspan="2" style="padding: 5px;">Export Identification Number: <span>0760439</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td colspan="2" style="padding:5px; text-transform:uppercase;">
+                                            <span>Western Heat and Forge Pvt Ltd</span><br />
+                                                <span>J-2 Block Telco Rd</span><br />
+                                                <span>India</span><br />
+                                                <span>411026, Pune</span><br />
+                                            </td>
+                                        </tr>
+                                       
+                                        <tr><td colspan="2">&nbsp;</td></tr>
+                                        <tr>
+                                            <td colspan="2" align="center" class="bg-b">SHIP TO</td>
+                                        </tr>
+                                        <tr><td colspan="2">&nbsp;</td></tr>
+                                        
+                                        <tr>
+                                            <td colspan="2" style="padding: 5px;">Export Identification Number: <span>0760439</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td colspan="2" style="padding:5px; text-transform:uppercase;">
+                                                <span>Schlumberger Canada Limited</span><br />
+                                                <span>J-2 Block Telco Rd</span><br />
+                                                <span>Canada</span><br />
+                                                <span>411026, Edmonton</span><br />
+                                            </td>
+                                        </tr>
+
+                                        <tr><td colspan="2">&nbsp;</td></tr>
+                                        
+                                    </table>
+                                </td>
+
+                                <td width="50%" valign="top" style="border-bottom:1px solid #000">
+                                    <table width="100%" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                            <td colspan="2" style="padding-left:5px; padding-right:5px;">
+                                                <table width="100%" cellspacing="0" cellpadding="0">
+                                                    <tr><td colspan="2">&nbsp;</td></tr>
+                                                    <tr>
+                                                        <td width="45%" style="padding-top:5px;">
+                                                        <label>Reference Number:</label>
+                                                            <input type="text" />
+                                                        </td>
+
+                                                        <td width="45%" style="padding-top:2px;">
+                                                            <label>Customs Release Reference:</label>
+                                                            <input type="text" />
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="2" style="height:20px"></td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td width="45%" style="padding-top:2px;">
+                                                            <label>Reference Date:</label>
+                                                            <input type="date" id="rfdate" name="rfdate">
+                                                        </td>
+
+                                                        <td width="45%" style="padding-top:2px;">
+                                                            <label>Release Date:</label>
+                                                            <input type="date" id="reldate" name="reldate">
+                                                        </td>
+                                                    </tr>
+
+
+                                                </table>
+                                            </td>
+                                        </tr>
+
+                                        <tr><td colspan="2">&nbsp;</td></tr>
+
+                                        <tr>
+                                            <td colspan="2" align="center" class="bg-b">SOLD TO</td>
+                                        </tr>
+                                        <tr><td colspan="2">&nbsp;</td></tr>
+
+                                        <tr>
+                                            <td colspan="2" style="padding: 5px;">Export Identification Number: <span>0760439</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td colspan="2" style="padding:5px; text-transform:uppercase;">
+                                                <span>Schlumberger Canada Limited</span><br />
+                                                <span>J-2 Block Telco Rd</span><br />
+                                                <span>Canada</span><br />
+                                                <span>411026, Edmonton</span><br />
+                                            </td>
+                                        </tr>
+
+                                        <tr><td colspan="2">&nbsp;</td></tr>
+                                        
+                                        
+                                        
+                                    </table>
+                                </td>
+                            </tr>
+
+
+
+                            
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" class="bg-b"></td>
+                </tr>
+                <tr>
+                    <td>
+                        <table width="100%" cellspacing="0" cellpadding="0" class="table" style="margin-bottom:5px">
+                            <tr>
+                                <th style="border-left:0;">Product Code</th>
+                                <th>Product Description</th>
+                                <th>HTS Code</th>
+                                <th>ECCN   </th>
+                                <th>COO   </th>
+                                <th>License   </th>
+                                <th>Quantity   </th>
+                                <th>Quantity UOM   </th>
+                                <th>Unit Price   </th>
+                                <th>Total Amount   </th>
+                                <th style="border-right:0;">Currency</th>
+                            </tr>
+
+
+                                    <tr>
+                                        <td style="border-left:0;">  2216682-12 </td>
+                                        <td style="text-transform:uppercase"> Receiver Structure<br /> For Hub Cvc 6in 10k  </td>
+                                        <td> 732690999 </td>
+                                        
+                                        <td> D </td>
+                                        <td> China </td>
+                                        <td> demo </td>
+                                        <td> 3 </td>
+                                        <td> Pallet </td>
+                                        <td> 139.00 </td>
+                                        <td> 139.00 </td>
+
+                                        <td style="border-right:0;">
+                                            USD
+                                            
+                                        </td>
+                                    </tr>
+
+                            <tr>
+                                <td style="border-left:0;">  2216682-12 </td>
+                                <td style="text-transform:uppercase"> Receiver Structure<br /> For Hub Cvc 6in 10k  </td>
+                                <td> 732690999 </td>
+
+                                <td> D </td>
+                                <td> China </td>
+                                <td> demo </td>
+                                <td> 3 </td>
+                                <td> Pallet </td>
+                                <td> 139.00 </td>
+                                <td> 139.00 </td>
+
+                                <td style="border-right:0;">
+                                    USD
+
+                                </td>
+                            </tr>
+
+                           
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td align="center" class="bg-b"></td>
+                </tr>
+
+                <tr>
+                    <td>
+                      
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td>
+                        <table width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:0">
+                            <tr>
+                                <td width="50%" style="padding:5px;">
+                                           
+                                </td>
+                                <td width="50%" align="center">
+                                    <table width="95%" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                <td colspan="2" style="font-size:12px !important"><label>Invoice Line Total: <span>826.00 USD</span> </label></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td colspan="2" style="font-size:12px !important"><label>Insurance: <input style="border:none; border-bottom:1px solid" type="text" id="txtCodAmount_1" /> </label></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td colspan="2" style="font-size:12px !important"><label>Freight: <input style="border:none; border-bottom:1px solid" type="text" id="txtCodAmount_1" /> </label></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td width="100%" colspan="2" style="font-size:12px !important"><label>Total Invoice Amount: <span>2056.00 USD</span> </label></td>
+                                        </tr>
+                                     
+                                       
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-top:1px solid #000; border-bottom:1px solid #000; font-weight:bold; padding-left:5px; padding-right:5px; height:80px">
+                    Legal text.</td>
+                </tr>
+               
+               
+
+
+            </table>
+
+            <table width="100%" style="background: #003399;">
+                <tr>
+                    <td width="20%" style="padding-left:10px; color:#fff;"></td>
+                    <td width="40%"></td>
+                    <td width="40%" align="right" style="padding-right:10px; padding-top:4px; padding-bottom:4px;">
+                        <button id="btnPrint" class="btn btn-custom">View Packing List <i class=""></i></button>
+
+                </tr>
+            </table>
+
+            <!--<table width="100%" cellspacing="0" cellpadding="0" style="height:50px; border:0px solid #000;">
+                <tr><td></td></tr>
+            </table>-->
+
+        </div>
+
+
+            
+     <table width="100%" style="  border: 1px solid #a2a2a2;">
+    <tr>
+        <td colspan="4" style="padding-left:4px;">&nbsp;</td>
+    </tr>
+    <tr>
+        <td colspan="4" style="padding-left:4px;">Send Bill of Lading to:</td>
+    </tr>
+    <tr>
+        <td width="10%"></td>
+        <td width="30%">
+            <label><input type="checkbox" id="Chkself" value="self"> My email address</label>
+            <label><input type="checkbox" id="Chktransport" value="transport"> Transpotation Provider</label>
+            <label><input type="checkbox" id="Chkcustom" value="custom"> Following email address</label>
+        </td>
+        <td width="40%" valign="bottom"><input id="txtCustomEmail" type="text" style="width:100%"></td>
+        <td width="30%" valign="bottom" style="padding-left:10px;"><button id="btnSendMail" class="btn btn-custom">Send</button> 
+        
+        </td>
+    </tr>
+    <tr>
+        <td colspan="4" style="padding-left:4px;">&nbsp;</td>
+    </tr>  
+</table>
+<table width="100%" cellspacing="0" cellpadding="0" style="height: 50px; border: 0px solid #000;">
+    <tr><td></td></tr>
+</table>
+            <!--End Container-->
+        </div>
+    </div>
+
+
+    <div id="loader" class="ajax-loader" style="display: none;">
+        <div class=" row">
+            <div class="large-12 columns">
+                <div id="loaderBox" class="text-center">
+                    <h3>We are processing your request</h3>
+                    <p>
+                        <img src="/Themes/nvisa/Content/img/ajax-loader.gif" id="loaderImage" alt="loaderImage">
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Scripts/jquery-1.10.2.min.js"></script>
+    <script type="text/javascript">
+
+
+    </script>
+
+    
+</body>
+</html>
